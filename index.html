@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mondlane | Desenvolvedor B4X & Software Engineer</title>
+    <meta name="description" content="Portfólio profissional de Mondlane - Especialista em B4A, B4J, sistemas de gestão, POS, apps Android e desktop.">
+    <meta name="theme-color" content="#0f172a">
+
+    <!-- Preconnect & DNS Prefetch (crítico para performance) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://www.b4x.com">
+
+    <!-- Preload da fonte crítica (reduz FOIT/FOUT) -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"></noscript>
+
+    <!-- Critical CSS inline (Above the fold) -->
+    <style>
+        :root{--primary:#0f172a;--secondary:#1e293b;--accent:#3b82f6;--accent-hover:#2563eb;--text:#e2e8f0;--text-muted:#94a3b8;--card-bg:#1e293b;--border:#334155;--gradient:linear-gradient(135deg,#3b82f6 0%,#8b5cf6 100%)}
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--primary);color:var(--text);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+        .navbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(15,23,42,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border);transition:background .25s,box-shadow .25s;will-change:background}
+        .navbar.scrolled{background:rgba(15,23,42,.97);box-shadow:0 4px 24px rgba(0,0,0,.35)}
+        .nav-container{max-width:1200px;margin:0 auto;padding:1rem 1.5rem;display:flex;justify-content:space-between;align-items:center}
+        .logo{font-weight:700;font-size:1.35rem;background:var(--gradient);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-.4px}
+        .nav-links{display:flex;gap:1.75rem;list-style:none}
+        .nav-links a{color:var(--text-muted);text-decoration:none;font-weight:500;font-size:.93rem;transition:color .2s;position:relative}
+        .nav-links a:hover,.nav-links a.active{color:var(--text)}
+        .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--accent);transition:width .25s}
+        .nav-links a:hover::after{width:100%}
+        .nav-cta{background:var(--accent)!important;color:#fff!important;padding:.55rem 1.25rem;border-radius:8px;font-weight:600}
+        .nav-cta:hover{background:var(--accent-hover)!important}
+        .nav-cta::after{display:none!important}
+        .menu-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.5rem;cursor:pointer;padding:.25rem}
+        .hero{min-height:100vh;min-height:100dvh;display:flex;align-items:center;padding:110px 1.5rem 70px;position:relative;overflow:hidden}
+        .hero::before{content:'';position:absolute;top:-15%;right:-8%;width:520px;height:520px;background:radial-gradient(circle,rgba(59,130,246,.14) 0%,transparent 70%);pointer-events:none;will-change:transform}
+        .hero-container{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:3.5rem;align-items:center}
+        .hero-content h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(2.5rem,5vw,3.75rem);line-height:1.12;margin-bottom:1.1rem;font-weight:700}
+        .hero-content h1 span{background:var(--gradient);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+        .hero-content .subtitle{font-size:1.15rem;color:var(--text-muted);margin-bottom:1.75rem;max-width:500px}
+        .hero-badges{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:2.2rem}
+        .badge{background:var(--secondary);border:1px solid var(--border);padding:.35rem .9rem;border-radius:50px;font-size:.82rem;color:var(--text-muted)}
+        .hero-buttons{display:flex;gap:.9rem;flex-wrap:wrap}
+        .btn{display:inline-flex;align-items:center;gap:.45rem;padding:.85rem 1.65rem;border-radius:10px;font-weight:600;text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s;font-size:.95rem}
+        .btn-primary{background:var(--accent);color:#fff}
+        .btn-primary:hover{background:var(--accent-hover);transform:translateY(-2px);box-shadow:0 8px 22px rgba(59,130,246,.28)}
+        .btn-outline{background:transparent;color:var(--text);border:1.5px solid var(--border)}
+        .btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+        .hero-image-wrapper{position:relative;display:flex;justify-content:center}
+        .hero-image{width:300px;height:300px;border-radius:30% 70% 70% 30%/30% 30% 70% 70%;object-fit:cover;border:4px solid var(--border);box-shadow:0 20px 45px rgba(0,0,0,.4);animation:morph 8s ease-in-out infinite;will-change:border-radius;content-visibility:auto}
+        @keyframes morph{0%,100%{border-radius:30% 70% 70% 30%/30% 30% 70% 70%}50%{border-radius:60% 40% 30% 70%/60% 30% 70% 40%}}
+        .hero-stats{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:.9rem 1.4rem;display:flex;gap:1.75rem;box-shadow:0 12px 32px rgba(0,0,0,.3)}
+        .stat-item{text-align:center}
+        .stat-item strong{display:block;font-size:1.4rem;color:var(--accent)}
+        .stat-item span{font-size:.78rem;color:var(--text-muted)}
+        section{padding:90px 1.5rem}
+        .section-header{text-align:center;max-width:680px;margin:0 auto 3.5rem}
+        .section-header .tag{display:inline-block;background:rgba(59,130,246,.14);color:var(--accent);padding:.3rem .9rem;border-radius:50px;font-size:.82rem;font-weight:600;margin-bottom:.9rem}
+        .section-header h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.9rem,4vw,2.6rem);margin-bottom:.9rem}
+        .section-header p{color:var(--text-muted);font-size:1.05rem}
+        .about-grid{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1.2fr;gap:3.5rem;align-items:center}
+        .about-image{width:100%;max-width:360px;border-radius:18px;border:1px solid var(--border);box-shadow:0 16px 36px rgba(0,0,0,.3);content-visibility:auto}
+        .about-content h3{font-size:1.5rem;margin-bottom:.9rem}
+        .about-content p{color:var(--text-muted);margin-bottom:1.1rem}
+        .about-info{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:1.75rem}
+        .info-item{background:var(--secondary);padding:.9rem;border-radius:11px;border:1px solid var(--border)}
+        .info-item strong{display:block;font-size:.78rem;color:var(--text-muted);margin-bottom:.25rem}
+        .skills-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.4rem}
+        .skill-card{background:var(--card-bg);border:1px solid var(--border);border-radius:15px;padding:1.6rem;transition:transform .25s,border-color .25s,box-shadow .25s;content-visibility:auto;contain:content}
+        .skill-card:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 12px 28px rgba(59,130,246,.12)}
+        .skill-icon{width:46px;height:46px;background:rgba(59,130,246,.14);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:.9rem;color:var(--accent)}
+        .skill-card h4{margin-bottom:.45rem;font-size:1.1rem}
+        .skill-card p{color:var(--text-muted);font-size:.92rem}
+        .projects-filter{display:flex;justify-content:center;gap:.7rem;margin-bottom:2.75rem;flex-wrap:wrap}
+        .filter-btn{background:var(--secondary);border:1px solid var(--border);color:var(--text-muted);padding:.45rem 1.1rem;border-radius:50px;cursor:pointer;font-weight:500;font-size:.9rem;transition:background .2s,color .2s,border-color .2s}
+        .filter-btn.active,.filter-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+        .projects-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.75rem}
+        .project-card{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:transform .3s cubic-bezier(.4,0,.2,1),box-shadow .3s,border-color .3s;display:flex;flex-direction:column;content-visibility:auto;contain:layout style}
+        .project-card:hover{transform:translateY(-7px);box-shadow:0 20px 42px rgba(0,0,0,.32);border-color:var(--accent)}
+        .project-image{height:180px;background:linear-gradient(135deg,#1e3a5f 0%,#0f172a 100%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+        .project-image .icon{font-size:3.2rem;opacity:.7}
+        .project-tech{position:absolute;top:10px;right:10px;display:flex;gap:.35rem}
+        .tech-tag{background:rgba(0,0,0,.55);color:#fff;font-size:.68rem;padding:.22rem .55rem;border-radius:4px;backdrop-filter:blur(4px)}
+        .project-content{padding:1.35rem;flex:1;display:flex;flex-direction:column}
+        .project-content h3{font-size:1.15rem;margin-bottom:.5rem}
+        .project-content p{color:var(--text-muted);font-size:.92rem;flex:1;margin-bottom:1.1rem}
+        .project-footer{display:flex;justify-content:space-between;align-items:center}
+        .project-link{color:var(--accent);text-decoration:none;font-weight:600;font-size:.88rem}
+        .project-link:hover{text-decoration:underline}
+        .contact-wrapper{max-width:880px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:2.75rem;background:var(--card-bg);border:1px solid var(--border);border-radius:22px;padding:2.75rem}
+        .contact-info h3{font-size:1.4rem;margin-bottom:.9rem}
+        .contact-info p{color:var(--text-muted);margin-bottom:1.75rem}
+        .contact-item{display:flex;align-items:center;gap:.9rem;margin-bottom:1.1rem}
+        .contact-item .icon{width:42px;height:42px;background:rgba(59,130,246,.14);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--accent);flex-shrink:0}
+        .contact-form input,.contact-form textarea{width:100%;background:var(--primary);border:1px solid var(--border);border-radius:9px;padding:.85rem 1rem;color:var(--text);font-family:inherit;font-size:.93rem;margin-bottom:.9rem;transition:border-color .2s}
+        .contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:var(--accent)}
+        .contact-form textarea{min-height:110px;resize:vertical}
+        .contact-form button{width:100%;background:var(--accent);color:#fff;border:none;padding:.95rem;border-radius:9px;font-weight:600;font-size:.95rem;cursor:pointer;transition:background .2s}
+        .contact-form button:hover{background:var(--accent-hover)}
+        footer{background:var(--secondary);border-top:1px solid var(--border);padding:2.75rem 1.5rem;text-align:center}
+        .footer-content{max-width:1080px;margin:0 auto}
+        .footer-logo{font-weight:700;font-size:1.25rem;background:var(--gradient);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.9rem}
+        .footer-links{display:flex;justify-content:center;gap:1.75rem;margin:1.35rem 0;flex-wrap:wrap}
+        .footer-links a{color:var(--text-muted);text-decoration:none;transition:color .2s;font-size:.92rem}
+        .footer-links a:hover{color:var(--accent)}
+        .copyright{color:var(--text-muted);font-size:.88rem;margin-top:1.35rem}
+        .fade-in{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+        .fade-in.visible{opacity:1;transform:translateY(0)}
+        @media(max-width:900px){
+            .hero-container,.about-grid,.contact-wrapper{grid-template-columns:1fr;text-align:center}
+            .hero-image-wrapper{order:-1}
+            .hero-stats{position:relative;bottom:auto;left:auto;transform:none;margin-top:1.75rem;justify-content:center}
+            .about-image{margin:0 auto}
+            .about-info{grid-template-columns:1fr}
+            .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--primary);flex-direction:column;padding:1.25rem;border-bottom:1px solid var(--border);gap:.9rem}
+            .nav-links.active{display:flex}
+            .menu-toggle{display:block}
+            .projects-grid{grid-template-columns:1fr}
+            .hero-image{width:260px;height:260px}
+        }
+        @media(prefers-reduced-motion:reduce){
+            *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">Mondlane.dev</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">Início</a></li>
+                <li><a href="#about">Sobre</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projetos</a></li>
+                <li><a href="#contact" class="nav-cta">Contacto</a></li>
+            </ul>
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Olá, eu sou <span>Mondlane</span></h1>
+                <p class="subtitle">
+                    Desenvolvedor Full-Stack especializado em <strong>B4X,</strong>
+                    criação de websites e lojas virtuais, sistemas de gestão, aplicações Android, soluções POS e software desktop profissional. Desenvolvo soluções digitais modernas, funcionais e adaptadas ao seu negócio.
+                </p>
+                <div class="hero-badges">
+                    <span class="badge">B4A / B4J Expert</span>
+                    <span class="badge">WordPress Expert</span>
+                    <span class="badge">MySQL & API</span>
+                    <span class="badge">PHP & Bootstrap</span>
+                    <span class="badge">Freelancer</span>
+                </div>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">Ver Projetos</a>
+                    <a href="#contact" class="btn btn-outline">Fale Comigo</a>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <img src="avatar.jpg"
+                     alt="Mondlane - Desenvolvedor B4X"
+                     class="hero-image"
+                     width="300"
+                     height="300"
+                     fetchpriority="high"
+                     decoding="async"
+                     onerror="this.src='https://www.b4x.com/android/forum/data/avatars/l/123/123192.jpg'">
+                <div class="hero-stats">
+                    <div class="stat-item"><strong>10+</strong><span>Projetos</span></div>
+                    <div class="stat-item"><strong>5+</strong><span>Anos</span></div>
+                    <div class="stat-item"><strong>B4X</strong><span>Specialist</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="section-header fade-in">
+            <span class="tag">Sobre Mim</span>
+            <h2>Designer & Desenvolvedor</h2>
+            <p>Transformo ideias em soluções digitais completas e profissionais</p>
+        </div>
+        <div class="about-grid fade-in">
+            <div>
+                <img src="avatar.jpg"
+                     alt="Mondlane"
+                     class="about-image"
+                     width="360"
+                     height="360"
+                     loading="lazy"
+                     decoding="async"
+                     onerror="this.src='https://www.b4x.com/android/forum/data/avatars/l/123/123192.jpg'">
+            </div>
+            <div class="about-content">
+                <h3>Profissional de Informática altamente qualificado</h3>
+                <p>
+                    Sou freelancer especializado no ecossistema <strong>B4X</strong>, criação de websites profissionais, plataformas online e lojas virtuais. Tenho experiência no desenvolvimento de aplicações Android, sistemas desktop, soluções web e integrações com MySQL, APIs REST e backends em PHP.
+                </p>
+                <p>
+                    Ao longo da minha trajetória, desenvolvi diversos projetos tecnológicos, incluindo sistemas de gestão comercial, POS, gestão hospitalar, gestão escolar, avaliação de desempenho e plataformas digitais. Trabalho com foco na criação de soluções modernas, intuitivas, responsivas e seguras, utilizando tecnologias atuais e boas práticas de programação para oferecer produtos funcionais, eficientes e adaptados às necessidades de cada cliente.
+                </p>
+                <div class="about-info">
+                    <div class="info-item"><strong>Nome</strong>Mondlane</div>
+                    <div class="info-item"><strong>Ocupação</strong>Freelancer / Developer</div>
+                    <div class="info-item"><strong>Especialidade</strong>WorfPress • C# • B4A • B4J • PHP • MySQL</div>
+                    <div class="info-item"><strong>Contacto</strong>gamonjane19@gmail.com</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" style="background:var(--secondary)">
+        <div class="section-header fade-in">
+            <span class="tag">Competências</span>
+            <h2>O que eu faço</h2>
+            <p>Tecnologias e serviços que entrego com excelência</p>
+        </div>
+        <div class="skills-grid fade-in">
+            <div class="skill-card">
+                <div class="skill-icon">📱</div>
+                <h4>Apps Android (B4A)</h4>
+                <p>Aplicações nativas Android com B4A, interfaces modernas, integração com APIs e bases de dados.</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">💻</div>
+                <h4>Desktop Apps (B4J)</h4>
+                <p>Sistemas desktop multiplataforma em Java com B4J: POS, dashboards, gestão de inventário e mais.</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">🗄️</div>
+                <h4>Backend & APIs</h4>
+                <p>APIs REST, autenticação JWT, integração MySQL e backends em PHP para sistemas robustos.</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">🛒</div>
+                <h4>Sistemas POS & Vendas</h4>
+                <p>Soluções completas de ponto de venda, gestão de stock, clientes, relatórios e faturação.</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">🏥</div>
+                <h4>Sistemas de Gestão</h4>
+                <p>Hospitalar, escolar, cantina, avaliação de desempenho e outros sistemas de gestão empresarial.</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">🎨</div>
+                <h4>UI/UX & Design</h4>
+                <p>Interfaces modernas, responsivas e centradas no utilizador com Bootstrap e design limpo.</p>
+            </div>
+
+             <div class="skill-card">
+                <div class="skill-icon">💻</div>
+                <h4>Websistes e Lojas Virtuais</h4>
+                <p>Criação de websites profissionais, plataformas online e lojas virtuais modernas, responsivas e personalizadas para promover a sua marca e aumentar as suas vendas.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="section-header fade-in">
+            <span class="tag">Portfólio</span>
+            <h2>Projetos Selecionados</h2>
+            <p>Alguns dos sistemas e aplicações que desenvolvi e disponibilizei na comunidade B4X</p>
+        </div>
+
+        <div class="projects-filter fade-in">
+            <button class="filter-btn active" data-filter="all">Todos</button>
+            <button class="filter-btn" data-filter="b4j">B4J Desktop</button>
+            <button class="filter-btn" data-filter="b4a">B4A Android</button>
+            <button class="filter-btn" data-filter="full">Full Stack</button>
+        </div>
+
+        <div class="projects-grid fade-in">
+            <article class="project-card" data-category="b4j full">
+                <div class="project-image"><span class="icon">📊</span>
+                    <div class="project-tech"><span class="tech-tag">B4J</span><span class="tech-tag">MySQL</span><span class="tech-tag">API</span></div>
+                </div>
+                <div class="project-content">
+                    <h3>SYSTI-VIS – Sales Management</h3>
+                    <p>Sistema completo de gestão de vendas e inventário para PMEs. Dashboard com métricas, gestão de clientes, produtos, vendedores e caixa.</p>
+                    <div class="project-footer">
+                        <a href="https://www.b4x.com/android/forum/threads/systi-vis-sales-management-system-mysql-b4j-api.169985/" target="_blank" rel="noopener" class="project-link">Ver no B4X →</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card" data-category="b4j">
+                <div class="project-image"><span class="icon">🍽️</span>
+                    <div class="project-tech"><span class="tech-tag">B4J</span><span class="tech-tag">JWT</span><span class="tech-tag">API</span></div>
+                </div>
+                <div class="project-content">
+                    <h3>TÁVORA POS – Restaurant</h3>
+                    <p>Sistema de gestão de restaurantes com POS, mesas, inventário, pedidos em tempo real, dashboard e gestão de utilizadores/fornecedores.</p>
+                    <div class="project-footer">
+                        <a href="https://www.b4x.com/android/forum/threads/restaurant-management-system-source-code-for-sale.172471/" target="_blank" rel="noopener" class="project-link">Ver no B4X →</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card" data-category="b4a full">
+                <div class="project-image"><span class="icon">💳</span>
+                    <div class="project-tech"><span class="tech-tag">B4A</span><span class="tech-tag">MySQL</span><span class="tech-tag">API</span></div>
+                </div>
+                <div class="project-content">
+                    <h3>SIPOS V2 – Point of Sale</h3>
+                    <p>Aplicação de vendas moderna com design atualizado, recuperação de senha, suporte multilíngue e opções avançadas de personalização.</p>
+                    <div class="project-footer">
+                        <a href="https://www.b4x.com/android/forum/threads/sipos-v2-api-b4a-mysql.170906/" target="_blank" rel="noopener" class="project-link">Ver no B4X →</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card" data-category="full">
+                <div class="project-image"><span class="icon">🏥</span>
+                    <div class="project-tech"><span class="tech-tag">PHP</span><span class="tech-tag">B4J</span><span class="tech-tag">MySQL</span></div>
+                </div>
+                <div class="project-content">
+                    <h3>Hospital Management System</h3>
+                    <p>Sistema de gestão hospitalar focado em registos médicos, pacientes, funcionários, farmácia, laboratório e inventário.</p>
+                    <div class="project-footer">
+                        <a href="https://www.b4x.com/android/forum/members/mondlane06.123192/" target="_blank" rel="noopener" class="project-link">Ver no B4X →</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card" data-category="full b4a">
+                <div class="project-image"><span class="icon">🏫</span>
+                    <div class="project-tech"><span class="tech-tag">B4A</span><span class="tech-tag">B4J</span><span class="tech-tag">PHP</span></div>
+                </div>
+                <div class="project-content">
+                    <h3>School Management System</h3>
+                    <p>Sistema completo de gestão escolar com logins múltiplos (admin, professor, aluno, pais), gestão de notas, presenças, salários e mais.</p>
+                    <div class="project-footer">
+                        <a href="https://www.b4x.com/android/forum/threads/complete-school-management-system-b4a-baj-and-php-version-2.161057/" target="_blank" rel="noopener" class="project-link">Ver no B4X →</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card" data-category="b4j full">
+                <div class="project-image"><span class="icon">🛍️</span>
+                    <div class="project-tech"><span class="tech-tag">B4J</span><span class="tech-tag">MySQL</span><span class="tech-tag">API</span></div>
+                </div>
+                <div class="project-content">
+                    <h3>Sellixor – Sales System</h3>
+                    <p>Sistema de vendas com três tipos de utilizador (Admin, Manager, Salesperson), gestão completa de produtos, clientes e inventário.</p>
+                    <div class="project-footer">
+                        <a href="https://www.b4x.com/android/forum/threads/sellixor-sales-system-developed-in-b4j-integrated-with-mysql-and-resent-api.168424/" target="_blank" rel="noopener" class="project-link">Ver no B4X →</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card" data-category="full">
+                <div class="project-image"><span class="icon">📈</span>
+                    <div class="project-tech"><span class="tech-tag">B4J</span><span class="tech-tag">PHP</span><span class="tech-tag">Bootstrap</span></div>
+                </div>
+                <div class="project-content">
+                    <h3>Employee Performance Evaluation</h3>
+                    <p>Sistema de avaliação de desempenho de funcionários com interface web moderna (Bootstrap), API e app desktop.</p>
+                    <div class="project-footer">
+                        <a href="https://www.b4x.com/android/forum/threads/employee-performance-evaluation-system-b4j-php-api-mysql-bootstrap.140767/" target="_blank" rel="noopener" class="project-link">Ver no B4X →</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card" data-category="b4a">
+                <div class="project-image"><span class="icon">🧾</span>
+                    <div class="project-tech"><span class="tech-tag">B4A</span><span class="tech-tag">POS</span></div>
+                </div>
+                <div class="project-content">
+                    <h3>App PO'S – Point of Sale</h3>
+                    <p>Aplicação completa de ponto de venda em B4A: categorias, fornecedores, IVA, clientes, processo de venda e impressão de recibos.</p>
+                    <div class="project-footer">
+                        <a href="https://www.b4x.com/android/forum/threads/app-pos-for-sale-49.143188/" target="_blank" rel="noopener" class="project-link">Ver no B4X →</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card" data-category="full">
+                <div class="project-image"><span class="icon">🍽️</span>
+                    <div class="project-tech"><span class="tech-tag">PHP</span><span class="tech-tag">B4A</span><span class="tech-tag">B4J</span></div>
+                </div>
+                <div class="project-content">
+                    <h3>Canteen Management – Lou Delicias</h3>
+                    <p>Sistema de gestão de cantina com módulos de pedidos, categorias de alimentos, relatórios e faturação centralizada.</p>
+                    <div class="project-footer">
+                        <a href="https://www.b4x.com/android/forum/threads/canteen-management-system-lou-delicias-in-php-b4a-b4j-api-mysql.159577/" target="_blank" rel="noopener" class="project-link">Ver no B4X →</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section id="contact" style="background:var(--secondary)">
+        <div class="section-header fade-in">
+            <span class="tag">Contacto</span>
+            <h2>Vamos trabalhar juntos?</h2>
+            <p>Tem um projeto em mente? Estou disponível para novos desafios e parcerias.</p>
+        </div>
+        <div class="contact-wrapper fade-in">
+            <div class="contact-info">
+                <h3>Entre em contacto</h3>
+                <p>Envie uma mensagem ou use o email abaixo. Respondo o mais rápido possível.</p>
+                <div class="contact-item">
+                    <div class="icon">✉️</div>
+                    <div><strong>Email</strong><br><span style="color:var(--text-muted)">gamonjane19@gmail.com</span></div>
+                </div>
+                <div class="contact-item">
+                    <div class="icon">🌐</div>
+                    <div><strong>B4X Profile</strong><br><a href="https://www.b4x.com/android/forum/members/mondlane06.123192/" target="_blank" rel="noopener" style="color:var(--accent)">Mondlane06</a></div>
+                </div>
+                <div class="contact-item">
+                    <div class="icon">💼</div>
+                    <div><strong>Disponibilidade</strong><br><span style="color:var(--text-muted)">Aberto a novos projetos</span></div>
+                </div>
+            </div>
+            <form class="contact-form" onsubmit="event.preventDefault();alert('Obrigado! Substitua este formulário por Formspree, EmailJS ou envie direto para techesworld2022@gmail.com');">
+                <input type="text" name="name" placeholder="O seu nome" required autocomplete="name">
+                <input type="email" name="email" placeholder="O seu email" required autocomplete="email">
+                <input type="text" name="subject" placeholder="Assunto" autocomplete="off">
+                <textarea name="message" placeholder="Mensagem / descrição do projeto" required></textarea>
+                <button type="submit">Enviar Mensagem</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Mondlane.dev</div>
+            <p style="color:var(--text-muted);max-width:480px;margin:0 auto">
+                Desenvolvedor B4X • Sistemas de Gestão • Websites • Lojas Virtuais • Apps Android & Desktop
+            </p>
+            <div class="footer-links">
+                <a href="#home">Início</a>
+                <a href="#about">Sobre</a>
+                <a href="#projects">Projetos</a>
+                <a href="#contact">Contacto</a>
+                <a href="https://www.b4x.com/android/forum/members/mondlane06.123192/" target="_blank" rel="noopener">B4X Profile</a>
+            </div>
+            <p class="copyright">© 2026 Mondlane. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- JS otimizado: defer implícito (no final do body), event listeners passivos, IntersectionObserver -->
+    <script>
+        (function(){
+            const navbar = document.getElementById('navbar');
+            const menuToggle = document.getElementById('menuToggle');
+            const navLinks = document.getElementById('navLinks');
+            let ticking = false;
+
+            // Scroll otimizado com requestAnimationFrame
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    requestAnimationFrame(() => {
+                        navbar.classList.toggle('scrolled', window.scrollY > 40);
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            }, {passive: true});
+
+            // Menu mobile
+            menuToggle.addEventListener('click', () => navLinks.classList.toggle('active'));
+            navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('active')));
+
+            // Filtro de projetos
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const cards = document.querySelectorAll('.project-card');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const f = btn.dataset.filter;
+                    cards.forEach(c => {
+                        c.style.display = (f === 'all' || c.dataset.category.includes(f)) ? 'flex' : 'none';
+                    });
+                });
+            });
+
+            // Fade-in com IntersectionObserver (melhor performance que scroll)
+            const obs = new IntersectionObserver(entries => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        e.target.classList.add('visible');
+                        obs.unobserve(e.target);
+                    }
+                });
+            }, {threshold: 0.08, rootMargin: '0px 0px -40px 0px'});
+            document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+            // Active nav link
+            const sections = document.querySelectorAll('section[id]');
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(s => {
+                    if (window.scrollY >= s.offsetTop - 90) current = s.id;
+                });
+                document.querySelectorAll('.nav-links a').forEach(a => {
+                    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+                });
+            }, {passive: true});
+        })();
+    </script>
+</body>
+</html>
